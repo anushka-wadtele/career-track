@@ -128,6 +128,11 @@ npm run lint
 ### Add/Edit Application
 ![CareerTrack Application Form](screenshots/application-form.png)
 
-## Development with Code0
+## AI-Assisted Development
 
-CareerTrack was developed incrementally with Code0. Claude Code was used separately for the application-editing bug fix and final documentation checks. See [Code0 Development Log](docs/code0-usage.md) for objectives, architecture decisions, implementation changes, and verification status.
+CareerTrack was developed with two AI coding assistants.
+
+- **Code0:** used for the main development activities: architecture inspection, the authentication and application APIs, the React frontend, the Mongoose models, and a final review with regression tests.
+- **Claude Code:** used after the Code0 usage limit was reached, to fix the application-editing `_id` error and salary clearing, clean up starter files, run final tests, correct the documentation, and set up the GitHub repository.
+
+The [Code0 Development Log](docs/code0-usage.md) records each activity, the evidence behind it, and which checks the developer ran.
