@@ -1,6 +1,6 @@
 # Code0 Development Log
 
-This document records significant development activities completed with Code0 during the CareerTrack internship assessment. Entries distinguish Code0-generated verification from verification performed independently by the developer.
+This document records significant development activities completed with Code0 during the CareerTrack internship assessment. Entries distinguish Code0-generated verification from verification performed independently by the developer. Work done with Claude Code is identified separately and is not credited to Code0.
 
 ## Activity 1: Project Architecture Inspection
 
@@ -50,6 +50,8 @@ This document records significant development activities completed with Code0 du
 
 **Testing and outcome:** Browser verification confirmed registration, login, logout, protected-route redirects, dashboard statistics, application CRUD, search, filtering, sorting, assessment and interview deadlines, responsive layout, and data persistence after refresh. `npm run build` and `npm run lint` also passed.
 
+**Later correction:** Editing existing applications was later found to fail with `Unknown application field: _id`. See the related fix in Activity 5.
+
 ## Activity 4: Mongoose Models and Optional-Date Integration
 
 **Status:** Completed
@@ -72,16 +74,53 @@ This document records significant development activities completed with Code0 du
 
 **Automated testing outcome:** `npm run test:payload` passed 4 tests with 0 failures. `npm run build` passed, and `npm run lint` passed.
 
-## Activity 5: CareerTrack Development Log
+**Later correction:** Editing existing applications was later found to fail with `Unknown application field: _id`. See the related fix in Activity 5.
 
-**Development objective:** Maintain a professional, auditable record of Code0-assisted work for the internship assessment.
+## Activity 5: Final Review, Regression Testing, and Documentation
 
-**How Code0 assisted:** Organized the development log around actual discussions and implementation steps, and maintained a distinction between verified and pending work.
+**Status:** Completed
 
-**Architectural decisions:** Each major activity has a consistent, concise structure. Independent testing is never inferred or marked complete without developer confirmation.
+**Development objective:** Review the finished application, remove configuration and data-handling inconsistencies, extend regression coverage, and complete the project documentation, including this development log.
 
-**Changes made:** Added this document and a short Code0 usage summary in the root `README.md`.
+**How Code0 assisted (as reported by the developer):**
 
-**Independent verification:** The developer has confirmed project and configuration setup only.
+- **Final code review:** Reviewed the backend and frontend and identified the CORS, date-handling, test-coverage, and README improvements listed below.
+- **CORS configuration:** Replaced the hardcoded frontend origin in `backend/server.js` with the `FRONTEND_ORIGIN` environment variable, with `http://localhost:5173` as the fallback.
+- **Centralized date normalization:** Removed the duplicate normalization call from `ApplicationForm.jsx`, so `applicationService.js` is the single place where create and update payloads are normalized.
+- **API regression testing:** Added two checks to `backend/tests/apiIntegrationCheck.js`: sending `null` clears the optional dates, and an invalid date is rejected with HTTP 400.
+- **README improvements:** Expanded `README.md` with features, technology stack, project structure, environment variables, installation steps, an API overview, and testing instructions.
 
-**Testing and outcome:** Markdown structure is under manual review; no automated documentation tests are currently configured.
+**Evidence note:** The CORS, normalization, API test, and README changes are present in the project files. The repository contains no Code0 session record for this activity, so Code0's authorship of these changes and its role in the final code review are based on the developer's account.
+
+**Architectural decisions:** Deployment-specific values come from environment variables with safe local defaults. Payload normalization belongs to the service layer, so every caller gets the same behavior. Backend validation rules were unchanged.
+
+**Changes made:** Updated `backend/server.js`, `backend/tests/apiIntegrationCheck.js`, `frontend/src/components/applications/ApplicationForm.jsx`, `README.md`, and this document.
+
+**Work done with Claude Code, not Code0:** Claude Code wrote this Activity 5 entry, added the correction notes to Activities 3 and 4, and made the final documentation corrections, including `JWT_EXPIRES_IN` in `backend/.env.example`. It also made the following fix.
+
+**Related fix (Claude Code):** Editing an application failed with `Unknown application field: _id` because the whole saved record was sent to the API. Claude Code limited the payload to editable fields in `applicationPayload.js` and added the fifth payload test.
+
+**Independent verification:** Completed by the developer, who independently ran the final verification checks:
+
+| Check | Command | Result |
+|---|---|---|
+| Database tests | `npm run test:database` | 5 passed |
+| API integration tests | `npm run test:api` | 22 passed, 0 failed |
+| Frontend payload tests | `npm run test:payload` | 5 passed, 0 failed |
+| Frontend build | `npm run build` | Passed |
+| Frontend lint | `npm run lint` | Passed |
+
+**Testing and outcome:** All final checks passed. API coverage increased from the 20 tests recorded in Activity 2 to 22, and payload coverage from the 4 tests recorded in Activity 4 to 5. Authentication, user-specific application management, the dashboard, and the project documentation are complete.
+
+## Final Submission Changes (Claude Code)
+
+These changes were made with Claude Code after Activity 5 and are not credited to Code0.
+
+- Changed the browser tab title to "CareerTrack".
+- Removed unused Vite starter files and the default `frontend/README.md`.
+- Fixed salary clearing: emptying the salary while editing now sends `null`, and the backend accepts `null` to clear it.
+- Added one payload test and one API check for salary clearing.
+
+**Checks run by Claude Code:** 5 database tests, 23 API integration tests, and 6 frontend payload tests passed with 0 failures. Build and lint passed. An automated Chrome check confirmed editing the status and clearing the salary and optional dates, with the changes still saved after a reload.
+
+**Independent verification:** Not yet repeated by the developer for these changes. The results table in Activity 5 records the developer's earlier run.

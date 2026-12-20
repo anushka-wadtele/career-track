@@ -83,3 +83,9 @@ test("update payload drops database-managed fields", () => {
     interviewDate: "2026-12-29",
   });
 });
+
+test("empty salary is cleared on update and omitted on create", () => {
+  assert.equal(normalizeApplicationPayload({ salary: "" }, "update").salary, null);
+  assert.equal("salary" in normalizeApplicationPayload({ salary: "" }, "create"), false);
+  assert.equal(normalizeApplicationPayload({ salary: 0 }, "update").salary, 0);
+});

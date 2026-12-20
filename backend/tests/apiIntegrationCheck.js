@@ -273,9 +273,40 @@ async function run() {
 
     const updateA = await request("PUT", `/api/applications/${applicationAId}`, {
       headers: { Authorization: `Bearer ${aToken}` },
-      body: { status: "Interview", notes: "Updated by temporary test" },
+      body: {
+        status: "Interview",
+        notes: "Updated by temporary test",
+        assessmentDeadline: null,
+        interviewDate: null,
+        salary: null,
+      },
     });
-    expectStatus(updateA.status, 200, "Update owned application");
+    if (expectStatus(updateA.status, 200, "Update owned application")) {
+      const updated = updateA.data?.data?.application;
+      if (
+        updated?.assessmentDeadline === null &&
+        updated?.interviewDate === null
+      ) {
+        pass("Clear optional application dates");
+      } else {
+        fail("Clear optional application dates", "saved dates were not cleared");
+      }
+      if (updated?.salary === null) {
+        pass("Clear application salary");
+      } else {
+        fail("Clear application salary", "saved salary was not cleared");
+      }
+    }
+
+    const invalidDateUpdate = await request(
+      "PUT",
+      `/api/applications/${applicationAId}`,
+      {
+        headers: { Authorization: `Bearer ${aToken}` },
+        body: { assessmentDeadline: "not-a-date" },
+      }
+    );
+    expectStatus(invalidDateUpdate.status, 400, "Reject invalid application date");
 
     const crossUpdate = await request(
       "PUT",

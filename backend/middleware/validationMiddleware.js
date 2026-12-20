@@ -95,6 +95,7 @@ function validateApplication(req, res, next) {
   }
   if (
     req.body.salary !== undefined &&
+    req.body.salary !== null &&
     (typeof req.body.salary !== "number" || req.body.salary < 0)
   ) {
     errors.push("Salary must be a non-negative number");

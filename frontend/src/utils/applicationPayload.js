@@ -41,8 +41,9 @@ export function normalizeApplicationPayload(form, mode = "create") {
     EDITABLE_FIELDS.filter((field) => field in form).map((field) => [field, form[field]])
   );
 
-  if (payload.salary === "" || payload.salary === undefined) {
-    delete payload.salary;
+  if (payload.salary === "" || payload.salary == null) {
+    if (mode === "update") payload.salary = null;
+    else delete payload.salary;
   } else if (typeof payload.salary === "string") {
     payload.salary = Number(payload.salary);
   }

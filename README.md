@@ -1,9 +1,133 @@
 # CareerTrack
 
-CareerTrack is a MERN-based job application management system for tracking applications, recruitment stages, assessment deadlines, interviews, and dashboard statistics.
+CareerTrack is a responsive MERN job application management system for tracking applications, recruitment stages, assessment deadlines, interviews, and dashboard statistics.
+
+## Features
+
+- User registration and login with bcrypt password hashing and JWT authentication
+- Protected, user-specific application CRUD
+- Dashboard totals, status distribution, recent applications, and upcoming deadlines
+- Search, status and employment filters, and application sorting
+- Responsive React UI with loading, empty, confirmation, success, and error states
+
+## Technology Stack
+
+- React 19, Vite, Tailwind CSS, React Router, Axios, Recharts, Lucide React
+- Node.js, Express, Mongoose, MongoDB Atlas
+- bcryptjs, jsonwebtoken, dotenv, CORS
+
+## Project Structure
+
+```text
+backend/
+  config/
+  constants/
+  controllers/
+  middleware/
+  models/
+  routes/
+  tests/
+  utils/
+frontend/
+  src/
+    components/
+    constants/
+    context/
+    hooks/
+    pages/
+    services/
+    utils/
+docs/
+```
+
+## Environment Variables
+
+Copy `backend/.env.example` and `frontend/.env.example`, then provide local or MongoDB Atlas values. Never commit a real `.env` file.
+
+Backend:
+
+```text
+PORT=5000
+MONGO_URI=<MongoDB connection string>
+JWT_SECRET=<long random JWT secret>
+JWT_EXPIRES_IN=7d
+FRONTEND_ORIGIN=http://localhost:5173
+```
+
+Frontend:
+
+```text
+VITE_API_URL=http://localhost:5000/api
+```
+
+## Installation
+
+```bash
+cd backend
+npm install
+cp .env.example .env
+npm run dev
+```
+
+In a second terminal:
+
+```bash
+cd frontend
+npm install
+cp .env.example .env
+npm run dev
+```
+
+Open `http://localhost:5173`.
+
+## API Overview
+
+| Method | Route | Authentication |
+|---|---|---|
+| POST | `/api/auth/register` | Public |
+| POST | `/api/auth/login` | Public |
+| GET | `/api/auth/me` | Bearer JWT |
+| GET | `/api/applications` | Bearer JWT |
+| POST | `/api/applications` | Bearer JWT |
+| GET | `/api/applications/:id` | Bearer JWT |
+| PUT | `/api/applications/:id` | Bearer JWT |
+| DELETE | `/api/applications/:id` | Bearer JWT |
+
+## Testing
+
+Backend:
+
+```bash
+cd backend
+npm run test:database
+npm run test:api
+```
+
+The API test requires the backend server to be running. It uses temporary users and applications and cleans them after the workflow.
+
+Frontend:
+
+```bash
+cd frontend
+npm run test:payload
+npm run build
+npm run lint
+```
+
+## Screenshots
+
+### Login Page
+![CareerTrack Login Page](screenshots/login.png)
+
+### Dashboard
+![CareerTrack Dashboard](screenshots/dashboard.png)
+
+### Application Management
+![CareerTrack Applications](screenshots/applications.png)
+
+### Add/Edit Application
+![CareerTrack Application Form](screenshots/application-form.png)
 
 ## Development with Code0
 
-This project is developed incrementally with Code0, including repository inspection, configuration planning, database architecture, Mongoose implementation, and planned application features.
-
-For the activity log, architectural decisions, and testing status, see [Code0 Development Log](docs/code0-usage.md).
+CareerTrack was developed incrementally with Code0. Claude Code was used separately for the application-editing bug fix and final documentation checks. See [Code0 Development Log](docs/code0-usage.md) for objectives, architecture decisions, implementation changes, and verification status.

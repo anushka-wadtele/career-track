@@ -2,7 +2,6 @@ import { useState } from "react";
 import Button from "../common/Button";
 import Input from "../common/Input";
 import { APPLICATION_STATUSES, EMPLOYMENT_TYPES } from "../../constants/applicationConstants";
-import { normalizeApplicationPayload } from "../../utils/applicationPayload";
 
 const emptyForm = {
   companyName: "",
@@ -25,6 +24,7 @@ export default function ApplicationForm({ initialValue, onSubmit, onCancel, load
     return {
       ...emptyForm,
       ...initialValue,
+      salary: initialValue.salary ?? "",
       applicationDate: initialValue.applicationDate?.slice(0, 10) || "",
       assessmentDeadline: initialValue.assessmentDeadline?.slice(0, 10) || "",
       interviewDate: initialValue.interviewDate?.slice(0, 10) || "",
@@ -35,10 +35,10 @@ export default function ApplicationForm({ initialValue, onSubmit, onCancel, load
 
   const submit = (event) => {
     event.preventDefault();
-    const payload = normalizeApplicationPayload(
-      form,
-      initialValue ? "update" : "create"
-    );
+    const payload = {
+      ...form,
+      salary: form.salary === "" ? "" : Number(form.salary),
+    };
     onSubmit(payload);
   };
 
