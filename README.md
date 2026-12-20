@@ -38,6 +38,7 @@ frontend/
     services/
     utils/
 docs/
+screenshots/
 ```
 
 ## Environment Variables
@@ -104,6 +105,8 @@ npm run test:api
 ```
 
 The API test requires the backend server to be running. It uses temporary users and applications and cleans them after the workflow.
+
+By default, the API test targets `http://localhost:5000`. To test a server at a different address, set the optional `API_TEST_URL` variable in `backend/.env` or your shell, for example `API_TEST_URL=http://localhost:5055`.
 
 Frontend:
 
